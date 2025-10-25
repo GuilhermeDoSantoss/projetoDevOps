@@ -1,0 +1,18 @@
+name: CI/CD Pipeline - Plataforma E-commerce
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+
+  deploy-staging:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: ./scripts/deploy.sh staging
